@@ -1,0 +1,16 @@
+{
+  "id": "firebird-legacy-ember",
+  "name": "Firebird Legacy · Ember",
+  "type": "theme",
+  "version": "0.2.1",
+  "apiVersion": 1,
+  "minAppVersion": "2.6.0",
+  "author": { "name": "NONDEADER", "github": "NONDEADER" },
+  "description": "Charcoal surfaces, warm ivory type, and ember accents. A quiet, native identity for Firebird.",
+  "tags": ["firebird", "ember", "warm", "dark", "minimal", "native", "icon-pack"],
+  "previews": ["previews/library.png", "previews/settings.png", "previews/store.png"],
+  "swatch": ["#1b1715", "#f28a49", "#f2c078"],
+  "updatedAt": "2026-12-04",
+  "entry": "theme.css",
+  "script": "theme.js"
+}

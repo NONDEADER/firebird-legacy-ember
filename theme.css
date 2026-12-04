@@ -1,0 +1,229 @@
+/*
+ * Firebird Legacy · Ember v0.2.1 — MIT, NONDEADER
+ * Community theme with a companion SVG icon pack, plugin API 1.
+ * No remote assets, custom layout, or icon-font replacement.
+ */
+:root[data-plugin-theme="true"] {
+  color-scheme: dark;
+  --ember-deep: #141110;
+  --ember-base: #1b1715;
+  --ember-raised: #25201c;
+  --ember-hover: #332b25;
+  --ember-border: #51453b;
+  --ember-ivory: #f4ede5;
+  --ember-muted: #beb0a3;
+  --ember-orange: #f28a49;
+  --ember-gold: #f2c078;
+  --legacy-heart-filled: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M12 21 3.8 13A5.5 5.5 0 0 1 12 5.7 5.5 5.5 0 0 1 20.2 13Z'/%3E%3C/svg%3E");
+
+  --lw-bg: var(--ember-base);
+  --lw-bg-deep: var(--ember-deep);
+  --lw-bg-base: var(--ember-base);
+  --lw-surface: var(--ember-raised);
+  --lw-surface-raised: var(--ember-raised);
+  --lw-bg-elevated: var(--ember-raised);
+  --lw-surface-overlay: var(--ember-hover);
+  --lw-panel-translucent: var(--ember-raised);
+  --lw-dock-translucent: var(--ember-deep);
+  --lw-rail-translucent: var(--ember-deep);
+  --lw-outline: var(--ember-border);
+  --lw-outline-soft: #3b322b;
+  --lw-divider: #3b322b;
+  --lw-text-primary: var(--ember-ivory);
+  --lw-text-secondary: var(--ember-muted);
+  --lw-text-tertiary: #ab9b8d;
+  --lw-accent: var(--ember-orange);
+  --lw-accent-ink: var(--ember-orange);
+  --lw-on-accent: var(--ember-deep);
+  --lw-accent-subtle: rgb(242 138 73 / 12%);
+  --lw-focus-ring: var(--ember-gold);
+  --lw-wash-hover: rgb(244 237 229 / 7%);
+  --lw-wash-pressed: rgb(242 138 73 / 16%);
+  --lw-success: #a8c18b;
+  --lw-warn: var(--ember-gold);
+  --lw-danger: #f08080;
+
+  --lw-font-family: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  /* Space Grotesk is bundled by Firebird; the system stack is the fallback. */
+  --lw-font-display: "Space Grotesk", var(--lw-font-family);
+  --lw-radius-menu: 8px;
+  --radius-lw-tiny: 4px;
+  --radius-lw-controls: 6px;
+  --radius-lw-artwork: 4px;
+  --radius-lw-menu: 8px;
+  --radius-lw-floating: 8px;
+  --radius-lw-hero: 8px;
+
+  --lw-shadow-lift: 0 3px 10px rgb(0 0 0 / 18%);
+  --lw-shadow-artwork: 0 4px 12px rgb(0 0 0 / 20%);
+  --lw-shadow-panel: -4px 0 20px rgb(0 0 0 / 20%);
+  --lw-shadow-flyout: 0 8px 24px rgb(0 0 0 / 28%);
+  --lw-shadow-modal: 0 16px 48px rgb(0 0 0 / 35%);
+  --lw-shadow-transport: 0 2px 8px rgb(0 0 0 / 18%);
+  --lw-acrylic-tint: var(--ember-base);
+  --lw-acrylic-edge: var(--ember-border);
+  --lw-acrylic-sheen: none;
+  --lw-acrylic-filter: none;
+  --lw-scrollbar-thumb: #766353;
+  --lw-scrollbar-track: transparent;
+}
+
+:root[data-plugin-theme="true"] body {
+  background: var(--ember-base);
+  color: var(--ember-ivory);
+  font-family: var(--lw-font-family);
+}
+
+:root[data-plugin-theme="true"] ::selection {
+  background: var(--ember-gold);
+  color: var(--ember-deep);
+}
+
+/* Keep icon glyphs in the app's own fonts. */
+:root[data-plugin-theme="true"] :is(button, input, textarea, select) {
+  font-family: var(--lw-font-family);
+}
+:root[data-plugin-theme="true"] :is(h1, h2, h3) {
+  font-family: var(--lw-font-family);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+:root[data-plugin-theme="true"] h1 { font-family: var(--lw-font-display); }
+
+/* Opaque warm surfaces keep artwork-derived tints out of the workspace. */
+:root[data-plugin-theme="true"] :is([data-lw="ambient-stage"], [data-lw="glass-stage"]) { display: none; }
+:root[data-plugin-theme="true"] [data-lw="title-bar"] {
+  background: var(--ember-deep);
+  border-bottom: 1px solid var(--lw-divider);
+}
+:root[data-plugin-theme="true"] [data-lw="sidebar"] {
+  background: var(--ember-deep);
+  border-right-color: var(--lw-divider);
+}
+:root[data-plugin-theme="true"] [data-lw="main-stage"] { background: var(--ember-base); }
+:root[data-plugin-theme="true"] [data-lw="title-search"] {
+  background: var(--ember-raised);
+  border-color: var(--ember-border);
+  border-radius: 6px;
+}
+
+/* The short ember line is the signature for active navigation and music. */
+:root[data-plugin-theme="true"] [data-lw="sidebar-item"] { border-radius: 6px; }
+:root[data-plugin-theme="true"] [data-lw="sidebar-item"][data-active="true"] {
+  color: var(--ember-ivory);
+  background: var(--lw-accent-subtle);
+}
+:root[data-plugin-theme="true"] [data-lw="sidebar-item"]::before {
+  background: var(--ember-orange);
+  border-radius: 1px;
+}
+:root[data-plugin-theme="true"] [data-lw="sidebar-item"][data-active="true"] .rail-icon { color: var(--ember-orange); }
+
+/* Explicit controls only: preserve avatars, switches, spinners, and slider knobs. */
+:root[data-plugin-theme="true"] :is(
+  .lw-btn-label:not(.rounded-full), .lw-text-field, .lw-select-trigger, .bar-btn,
+  .lw-menu-row, [role="tab"], [data-lw="settings-page"] aside nav button
+) { border-radius: 6px; }
+/* Chips intentionally keep the host's full pill radius. Switch tracks and
+ * circular thumbs keep their native shapes, translation, and focus behavior. */
+:root[data-plugin-theme="true"] .lw-btn-label.rounded-full { border-radius: 999px; }
+:root[data-plugin-theme="true"] :is(.lw-tooltip, .dock-seek-tooltip) {
+  border-radius: 4px;
+  background: var(--ember-raised);
+  color: var(--ember-ivory);
+}
+:root[data-plugin-theme="true"] :is(input, textarea)::placeholder {
+  color: var(--lw-text-tertiary);
+  opacity: 1;
+}
+:root[data-plugin-theme="true"] :is(button, a, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--ember-gold);
+  outline-offset: -2px;
+}
+
+/* Virtual row geometry remains owned by Firebird. */
+:root[data-plugin-theme="true"] [data-lw="track-row"] { border-radius: 4px; }
+:root[data-plugin-theme="true"] [data-lw="track-row"][data-active="true"] {
+  background: var(--lw-accent-subtle);
+  box-shadow: inset 2px 0 var(--ember-orange);
+}
+:root[data-plugin-theme="true"] [data-lw="track-row"][data-selected="true"] {
+  background: var(--lw-wash-pressed);
+  box-shadow: inset 0 0 0 1px var(--ember-gold);
+}
+:root[data-plugin-theme="true"] [data-lw="track-row"]:hover { background: var(--lw-wash-hover); }
+:root[data-plugin-theme="true"] :focus-visible [data-lw="track-row"][data-focused="true"] {
+  outline: 2px solid var(--ember-gold);
+  outline-offset: -2px;
+}
+:root[data-plugin-theme="true"] [data-lw="artwork"]:not([style*="999px"]) {
+  /* Component artwork radii are inline; leave the circular artist option alone. */
+  border-radius: 4px !important;
+}
+:root[data-plugin-theme="true"] [data-lw="hero-header"] {
+  background: var(--ember-base);
+  border-bottom: 1px solid var(--lw-divider);
+}
+
+/* A quiet, deeper player bar. No continuous glow or added animation. */
+:root[data-plugin-theme="true"] [data-lw="player-bar"] {
+  background: var(--ember-deep);
+  border-top: 1px solid var(--ember-border);
+  box-shadow: var(--lw-shadow-transport);
+}
+:root[data-plugin-theme="true"] [data-lw="player-bar"] .dock-backdrop {
+  background: var(--ember-deep);
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+:root[data-plugin-theme="true"] [data-lw="player-bar"] :is(.dock-cover, .dock-idle-art) { border-radius: 4px; }
+:root[data-plugin-theme="true"] [data-lw="player-bar"] .dock-play {
+  background: var(--ember-orange);
+  color: var(--ember-deep);
+  border-radius: 50%;
+}
+:root[data-plugin-theme="true"] [data-lw="player-bar"] .dock-title { color: var(--ember-ivory); }
+:root[data-plugin-theme="true"] [data-lw="player-bar"] .dock-glyph[aria-pressed="true"] { color: var(--ember-orange); }
+/* Icon packs get one SVG per name, so preserve filled liked hearts via the
+ * host's existing accessible state labels in rows and the player dock. */
+:root[data-plugin-theme="true"] [data-lw="track-row"] button[aria-label="Unlike track"] > span,
+:root[data-plugin-theme="true"] [data-lw="player-bar"] button[aria-label="Unlike"][aria-pressed="true"] > span {
+  -webkit-mask-image: var(--legacy-heart-filled) !important;
+  mask-image: var(--legacy-heart-filled) !important;
+}
+:root[data-plugin-theme="true"] [data-lw="player-bar"] .dock-slider-track { background: var(--ember-border); }
+:root[data-plugin-theme="true"] [data-lw="player-bar"] :is(.dock-slider-fill, .dock-slider-thumb) { background: var(--ember-orange); }
+:root[data-plugin-theme="true"] :is(.dock-time, [data-lw="track-row"]) { font-variant-numeric: tabular-nums; }
+
+/* Panels, store, menus, and dialogs use an 8px surface radius. */
+:root[data-plugin-theme="true"] :is(.lw-settings-group, [data-lw="plugin-store-card"]) {
+  background: var(--ember-raised);
+  border-radius: 8px;
+  border-color: var(--ember-border);
+}
+:root[data-plugin-theme="true"] .lw-settings-group-head {
+  border-radius: 8px 8px 0 0;
+  border-color: var(--ember-border);
+}
+:root[data-plugin-theme="true"] .lw-settings-group-body {
+  border-radius: 0 0 8px 8px;
+  border-color: var(--ember-border);
+}
+:root[data-plugin-theme="true"] .lw-settings-group > .lw-settings-group-body:first-child { border-radius: 8px; }
+:root[data-plugin-theme="true"] .lw-settings-group[data-spotlight="true"]::after { border-radius: 8px; }
+:root[data-plugin-theme="true"] [data-lw="plugin-store-card"]:hover { border-color: var(--ember-orange); }
+:root[data-plugin-theme="true"] :is([data-lw="queue-panel"], [data-lw="equalizer-panel"]) {
+  background: var(--ember-raised);
+  border-color: var(--ember-border);
+}
+:root[data-plugin-theme="true"] [data-lw="lyrics-line"][data-active="true"] { --lw-lyric-ink: var(--ember-ivory); }
+:root[data-plugin-theme="true"] :is(dialog, .lw-flyout-surface, [data-lw="command-palette"]) {
+  color: var(--ember-ivory);
+  background: var(--ember-raised);
+  border: 1px solid var(--ember-border);
+  border-radius: 8px;
+  font-family: var(--lw-font-family);
+}
+:root[data-plugin-theme="true"] dialog::backdrop { background: rgb(20 17 16 / 75%); }
+:root[data-plugin-theme="true"] .plugin-readme { background: var(--ember-base); border-radius: 4px; }
+:root[data-plugin-theme="true"] .plugin-readme a { color: var(--ember-orange); }
