@@ -45,7 +45,7 @@ FIREBIRD_ROOT=/path/to/firebird node scripts/check.mjs
 
 Preview options: `?view=icons` (review gallery), `?view=settings`, `?view=store`, `?view=now-playing`, `?view=empty`, `?dialog&long`, `?collapsed`, `?zoom=1.25`, `?disabled`, and `?restore`.
 
-Screenshots under `previews/` are component captures, not a live listening session. Packaged-app testing remains pending. This theme has not been published or submitted to the marketplace.
+Screenshots under `previews/` are component captures, not a live listening session. Packaged-app testing remains pending. The theme source is public; marketplace availability requires the registry PR to be merged.
 
 ## Marketplace updates
 
